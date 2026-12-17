@@ -2,8 +2,8 @@ import { getSHA } from './git-info'
 import { getUpdatesURL, getChannel } from '../script/dist-info'
 import { version, productName } from './package.json'
 
-const devClientId = 'Ov23litUr9K01OEyjQg3'
-const devClientSecret = '352270fc1b27bf15896c44e30f094fa5ab9147bd'
+const devClientId = ''
+const devClientSecret = ''
 
 const channel = getChannel()
 

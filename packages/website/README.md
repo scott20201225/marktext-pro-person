@@ -6,7 +6,7 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-blue?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-purple?logo=vite&logoColor=white)](https://vitejs.dev/)
 
-This package contains the documentation and promotional site sources for [MarkTextPro](https://github.com/scott20201225/marktext-pro).
+This package contains the documentation and promotional site sources for [MarkTextPro](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__).
 
 ## ✨ Features
 
@@ -38,7 +38,7 @@ npm install -g pnpm
 1. Clone the repository:
 
 ```bash
-git clone https://github.com/scott20201225/marktext-pro.git
+git clone https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__.git
 cd marktext-pro/packages/website
 ```
 
@@ -96,9 +96,9 @@ pnpm lint
 
 This package can be deployed independently if needed, but the canonical public home for the project is the GitHub repository:
 
-- **Main Project**: [MarkTextPro Editor](https://github.com/scott20201225/marktext-pro)
-- **Documentation**: [MarkTextPro Docs](https://github.com/scott20201225/marktext-pro/tree/main/docs)
-- **Releases**: [GitHub Releases](https://github.com/scott20201225/marktext-pro/releases)
+- **Main Project**: [MarkTextPro Editor](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__)
+- **Documentation**: [MarkTextPro Docs](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__/tree/main/docs)
+- **Releases**: [GitHub Releases](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__/releases)
 
 ## 📁 Project Structure
 
@@ -215,9 +215,9 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 🔗 Links
 
-- **Main Project**: [MarkTextPro Editor](https://github.com/scott20201225/marktext-pro)
-- **Repository**: [https://github.com/scott20201225/marktext-pro](https://github.com/scott20201225/marktext-pro)
-- **Documentation**: [MarkTextPro Docs](https://github.com/scott20201225/marktext-pro/tree/main/docs)
+- **Main Project**: [MarkTextPro Editor](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__)
+- **Repository**: [https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__)
+- **Documentation**: [MarkTextPro Docs](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__/tree/main/docs)
 
 ## 💖 Sponsors
 

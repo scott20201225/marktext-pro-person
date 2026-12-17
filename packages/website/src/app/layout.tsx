@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
   display: 'swap'
 })
 
-const SITE_URL = 'https://github.com/scott20201225/marktext-pro'
+const SITE_URL = 'https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__'
 const TITLE = 'MarkTextPro — The Markdown editor that gets out of your way'
 const DESCRIPTION =
   'A free, open-source, real-time preview Markdown editor for macOS, Windows and Linux. Beautiful typography, 33 built-in themes, math, diagrams, footnotes — all rendered live.'
@@ -78,10 +78,10 @@ const jsonLd = {
   operatingSystem: 'macOS, Windows, Linux',
   description: DESCRIPTION,
   url: SITE_URL,
-  license: 'https://github.com/scott20201225/marktext-pro/blob/main/LICENSE',
+  license: 'https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__/blob/main/LICENSE',
   author: { '@type': 'Person', name: 'ScottCheng', url: 'https://github.com/scott20201225' },
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  downloadUrl: 'https://github.com/scott20201225/marktext-pro/releases/latest',
+  downloadUrl: 'https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__/releases/latest',
   softwareVersion: 'latest'
 }
 

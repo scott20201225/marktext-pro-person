@@ -1,6 +1,6 @@
 # Installation
 
-MarkTextPro is a free, open-source Markdown editor for **Linux**, **macOS** and **Windows**. Pre-built binaries are published with every release on [GitHub releases](https://github.com/scott20201225/marktext-pro/releases/latest). Pick the one that matches your platform.
+MarkTextPro is a free, open-source Markdown editor for **Linux**, **macOS** and **Windows**. Pre-built binaries are published with every release on [GitHub releases](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__/releases/latest). Pick the one that matches your platform.
 
 ## Windows
 
@@ -60,7 +60,7 @@ Compare the value to the entry in `latest-linux.yml` on the release page.
 If you'd rather build from source — for example to track `develop`, to run on an architecture we don't publish a binary for, or to contribute — see the [Build instructions](../dev/BUILD.md) in the developer docs. A minimal recap:
 
 ```sh
-git clone https://github.com/scott20201225/marktext-pro.git
+git clone https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__.git
 cd marktextpro
 pnpm install
 pnpm run build

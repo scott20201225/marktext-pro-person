@@ -2,7 +2,7 @@
 
 ## AppImage
 
-[Download the AppImage](https://github.com/scott20201225/marktext-pro/releases/latest) and type the following:
+[Download the AppImage](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__/releases/latest) and type the following:
 
 1. `chmod +x marktextpro-%version%-x86_64.AppImage`
 2. `./marktextpro-%version%-x86_64.AppImage`
@@ -14,10 +14,10 @@ You cannot really install an AppImage. It's a file which can run directly after 
 
 #### Desktop file creation
 
-See [example desktop file](https://github.com/scott20201225/marktext-pro/blob/main/resources/linux/marktextpro.desktop).
+See [example desktop file](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__/blob/main/resources/linux/marktextpro.desktop).
 
 ```bash
-$ curl -L https://raw.githubusercontent.com/scott20201225/marktext-pro/main/resources/linux/marktextpro.desktop -o $HOME/.local/share/applications/marktextpro.desktop
+$ curl -L https://raw.githubusercontent.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__/main/resources/linux/marktextpro.desktop -o $HOME/.local/share/applications/marktextpro.desktop
 
 # Update the Exec in desktop file to your real marktextpro command. Specify Path if necessary.
 $ vim $HOME/.local/share/applications/marktextpro.desktop
@@ -52,7 +52,7 @@ You can integrate the AppImage into the system via [AppImageLauncher](https://gi
 
 ## Binary
 
-You can download the latest `marktextpro-%version%.tar.gz` package from the [release page](https://github.com/scott20201225/marktext-pro/releases/latest). You may need to install electron dependencies.
+You can download the latest `marktextpro-%version%.tar.gz` package from the [release page](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__/releases/latest). You may need to install electron dependencies.
 
 ## Arch User Repository
 
