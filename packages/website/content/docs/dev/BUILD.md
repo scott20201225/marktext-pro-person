@@ -5,7 +5,7 @@
 Clone the repository:
 
 ```
-git clone https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__.git
+git clone https://github.com/scott20201225/marktext-pro-person.git
 ```
 
 ## Container Setup

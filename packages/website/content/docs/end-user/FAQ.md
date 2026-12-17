@@ -10,7 +10,7 @@ MarkTextPro is a desktop application and available for:
 
 ### Is MarkTextPro open-source and free?
 
-Yes, MarkTextPro is licensed under the [MIT](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__/blob/main/LICENSE) license and completely free for everyone. The source-code is available on [GitHub](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__).
+Yes, MarkTextPro is licensed under the [MIT](https://github.com/scott20201225/marktext-pro-person/blob/main/LICENSE) license and completely free for everyone. The source-code is available on [GitHub](https://github.com/scott20201225/marktext-pro-person).
 
 ### Can I use MarkTextPro as note management/taking app?
 
@@ -30,7 +30,7 @@ Yes, please see [here](PORTABLE.md) for further information.
 
 ### How can I report bugs and problems
 
-You can report bugs and problems via our [GitHub issue tracker](https://github.com/__TEMP_KEEP_scott20201225/marktext-pro-person-person__/issues). Please provide a detailed description of the problem to better solve the issue.
+You can report bugs and problems via our [GitHub issue tracker](https://github.com/scott20201225/marktext-pro-person/issues). Please provide a detailed description of the problem to better solve the issue.
 
 ### I cannot launch MarkTextPro on Linux (SUID sandbox)
 

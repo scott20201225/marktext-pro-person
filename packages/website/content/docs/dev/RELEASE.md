@@ -6,7 +6,7 @@ The flow below covers both release candidates and stable releases — same steps
 
 ## Prerequisites
 
-- Push access to `__TEMP_KEEP_scott20201225/marktext-pro-person-person__`
+- Push access to `scott20201225/marktext-pro-person`
 - `gh` CLI authenticated (`gh auth status`)
 - A clean checkout of the latest `develop`
 

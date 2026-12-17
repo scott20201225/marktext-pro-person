@@ -6,7 +6,7 @@ import { checkUpdates } from '../actions/marktextpro'
 import { t } from '../../i18n'
 import { withTopLevelMenuMnemonic } from './mnemonics'
 
-const REPO_URL = 'https://github.com/__TEMP_KEEP___TEMP_KEEP___TEMP_KEEP_scott20201225/marktext-pro-person-person__-person__-person__'
+const REPO_URL = 'https://github.com/scott20201225/marktext-pro-person'
 const REPO_BRANCH = 'main'
 const END_USER_DOCS_URL = `${REPO_URL}/blob/${REPO_BRANCH}/packages/website/content/docs/end-user`
 
