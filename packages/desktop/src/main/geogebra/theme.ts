@@ -457,7 +457,7 @@ const toFrostedColor = (colorStr: string, alpha: number): string => {
 }
 
 export const buildGeoGebraThemeCss = (configuration: GeoGebraConfiguration): string => {
-  const isFrosted = configuration.frostedGlass !== false
+  const isFrosted = configuration.frostedGlass === true
   const palette = computeGeoGebraThemePalette(configuration)
   const surfaceCss = isFrosted ? toFrostedColor(palette.surface, 0.78) : palette.surface
   const canvasBgCss = isFrosted ? 'transparent' : palette.canvasBg
@@ -2435,7 +2435,7 @@ export const buildGeoGebraThemeCss = (configuration: GeoGebraConfiguration): str
 export const syncGeoGebraGraphics = async (
   webContents: WebContents,
   palette: GeoGebraThemePalette,
-  frostedGlass = true
+  frostedGlass = false
 ): Promise<void> => {
   if (webContents.isDestroyed()) return
   try {

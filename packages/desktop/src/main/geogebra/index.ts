@@ -46,7 +46,7 @@ const DEFAULT_GEOGEBRA_CONFIGURATION: GeoGebraConfiguration = {
   dark: false,
   theme: 'light',
   colors: {},
-  frostedGlass: true
+  frostedGlass: false
 }
 
 const normalizeGeoGebraConfiguration = (
@@ -60,7 +60,7 @@ const normalizeGeoGebraConfiguration = (
       ([, value]) => typeof value === 'string' && value.length < 160
     )
   ),
-  frostedGlass: configuration?.frostedGlass !== false
+  frostedGlass: configuration?.frostedGlass === true
 })
 
 
@@ -79,7 +79,7 @@ const applyGeoGebraTheme = async (
   if (css) entry.themeStyleKey = await entry.view.webContents.insertCSS(css)
 
   const palette = computeGeoGebraThemePalette(configuration)
-  void syncGeoGebraGraphics(entry.view.webContents, palette, configuration.frostedGlass !== false)
+  void syncGeoGebraGraphics(entry.view.webContents, palette, configuration.frostedGlass === true)
 }
 
 export const isGeoGebraFile = (pathname: string): boolean =>
@@ -175,7 +175,7 @@ const normalizeGeoGebraLanguage = (language: string | undefined): string => {
 const getGeoGebraUrl = (
   mode: GeoGebraMode,
   language: string,
-  frostedGlass = true
+  frostedGlass = false
 ): string => {
   const webapp = findGeoGebraWebapp()
   if (!webapp) {
@@ -303,9 +303,9 @@ const GEOGEBRA_HOST_LAYOUT_SCRIPT = `
     if (window.__ggbFrostedGlass === undefined) {
       try {
         window.__ggbFrostedGlass =
-          new URLSearchParams(window.location.search).get('marknoteFrosted') !== '0'
+          new URLSearchParams(window.location.search).get('marknoteFrosted') === '1'
       } catch {
-        window.__ggbFrostedGlass = true
+        window.__ggbFrostedGlass = false
       }
     }
 
@@ -327,7 +327,7 @@ const GEOGEBRA_HOST_LAYOUT_SCRIPT = `
               typeof this.getParameter === 'function'
                 ? this.getParameter(this.FRAMEBUFFER_BINDING)
                 : null
-            if (window.__ggbFrostedGlass !== false && fbo === null) {
+            if (window.__ggbFrostedGlass === true && fbo === null) {
               return origClearColor.call(this, 0, 0, 0, 0)
             }
             return origClearColor.call(this, r, g, b, a)
@@ -344,7 +344,7 @@ const GEOGEBRA_HOST_LAYOUT_SCRIPT = `
               fbo === null &&
               (mask & this.COLOR_BUFFER_BIT) !== 0
             ) {
-              if (window.__ggbFrostedGlass !== false) {
+              if (window.__ggbFrostedGlass === true) {
                 origClearColor.call(this, 0, 0, 0, 0)
               } else if (Array.isArray(this.__ggbLastClearColor)) {
                 origClearColor.apply(this, this.__ggbLastClearColor)
@@ -519,7 +519,7 @@ const ensureViewLoaded = async (
   if (entry.loaded) return
   entry.loaded = true
   await entry.view.webContents.loadURL(
-    getGeoGebraUrl(entry.mode, configuration.language, configuration.frostedGlass !== false)
+    getGeoGebraUrl(entry.mode, configuration.language, configuration.frostedGlass === true)
   )
   if (!entry.controlsStyleKey && !entry.view.webContents.isDestroyed()) {
     entry.controlsStyleKey = await entry.view.webContents.insertCSS(`
