@@ -35,6 +35,7 @@ const isGeoGebraFile = (pathname: string): boolean => path.extname(pathname).toL
 
 const isMindMapFile = (pathname: string): boolean => path.extname(pathname).toLowerCase() === '.smm'
 const isKdbxFile = (pathname: string): boolean => path.extname(pathname).toLowerCase() === '.kdbx'
+const isKdbxeFile = (pathname: string): boolean => path.extname(pathname).toLowerCase() === '.kdbxe'
 const isPdfFile = (pathname: string): boolean => path.extname(pathname).toLowerCase() === '.pdf'
 
 type WatchType = 'dir' | 'file'
