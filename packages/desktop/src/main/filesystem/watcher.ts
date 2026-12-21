@@ -62,7 +62,8 @@ const add = async(
   endOfLine: LineEnding,
   autoGuessEncoding: boolean,
   trimTrailingNewline: number,
-  autoNormalizeLineEndings: boolean
+  autoNormalizeLineEndings: boolean,
+  loadContent: boolean = true
 ): Promise<void> => {
   const stats = await fsPromises.stat(pathname)
   const birthTime =
@@ -108,7 +109,7 @@ const add = async(
     isPdf,
     isCodeFile: isCode
   }
-  if (isMarkdown || isCode) {
+  if (loadContent && (isMarkdown || isCode)) {
     // HACK: But this should be removed completely in #1034/#1035.
     try {
       const data = await loadMarkdownFile(
@@ -177,7 +178,7 @@ const change = async(
   const isKdbx = isKdbxFile(pathname)
   const isPdf = isPdfFile(pathname)
   const isCode = isCodeOrTextFilePath(pathname)
-  if (isMarkdown || isCode) {
+  if (loadContent && (isMarkdown || isCode)) {
     try {
       const [data, stats] = await Promise.all([
         loadMarkdownFile(pathname, endOfLine, autoGuessEncoding, trimTrailingNewline, autoNormalizeLineEndings),
@@ -375,7 +376,8 @@ class Watcher {
           eol,
           autoGuessEncoding,
           trimTrailingNewline,
-          autoNormalizeLineEndings
+          autoNormalizeLineEndings,
+          false
         ).catch(() => {})
       }
     }
@@ -434,9 +436,16 @@ class Watcher {
     let renameTimer: NodeJS.Timeout | null = null
     const pendingDirScans = new Map<string, NodeJS.Timeout>()
 
+    if (type === 'dir' && !options?.ignoreInitial && !win.isDestroyed()) {
+      win.webContents.send('mt::workspace-scan-state', { rootPath: watchPath, scanning: true })
+    }
+
     watcher
       .on('ready', () => {
         initialReady = true
+        if (type === 'dir' && !win.isDestroyed()) {
+          win.webContents.send('mt::workspace-scan-state', { rootPath: watchPath, scanning: false })
+        }
       })
       .on('add', async(pathname: string) => {
         if (!(await this._shouldIgnoreEvent(win.id, pathname, type, usePolling))) {
@@ -447,6 +456,10 @@ class Watcher {
             trimTrailingNewline = 2,
             autoNormalizeLineEndings = false
           } = _preferences.getAll()
+          // Skip full file reads during initial workspace tree scan — the sidebar tree
+          // only displays metadata, and reading every Markdown/code file on startup
+          // saturates Windows disk I/O and IPC.
+          const loadContent = type === 'file' || initialReady
           add(
             win,
             pathname,
@@ -454,7 +467,8 @@ class Watcher {
             eol,
             autoGuessEncoding,
             trimTrailingNewline,
-            autoNormalizeLineEndings
+            autoNormalizeLineEndings,
+            loadContent
           )
         }
       })

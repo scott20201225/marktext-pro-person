@@ -202,6 +202,7 @@ export const useProjectStore = defineStore('project', () => {
   const clipboard = ref<ClipboardEntry | null>(null)
   const projectTree = ref<ProjectTree | null>(null)
   const pendingTreeEvents = ref<PendingEvent[]>([])
+  const isWorkspaceScanning = ref<boolean>(false)
 
   const preferencesStore = usePreferencesStore()
 
@@ -242,6 +243,9 @@ export const useProjectStore = defineStore('project', () => {
 
     projectTree.value = tree
     activeItem.value = tree
+    if (!isReloadSameWorkspace) {
+      isWorkspaceScanning.value = false
+    }
 
     const layout = {
       rightColumn: 'files',
@@ -286,6 +290,16 @@ export const useProjectStore = defineStore('project', () => {
   }
 
   function LISTEN_FOR_UPDATE_PROJECT(): void {
+    window.electron.ipcRenderer.on('mt::workspace-scan-state', (_e, payload) => {
+      const { rootPath, scanning } = (payload as { rootPath?: string; scanning?: boolean }) ?? {}
+      if (!rootPath || !projectTree.value) {
+        isWorkspaceScanning.value = Boolean(scanning)
+        return
+      }
+      if (isProjectPathMatch(rootPath, projectTree.value.pathname)) {
+        isWorkspaceScanning.value = Boolean(scanning)
+      }
+    })
     window.electron.ipcRenderer.on('mt::update-object-tree', (_e, payload) => {
       const { type, change } = (payload as { type: string; change: TreeChange }) ?? {}
       if (!projectTree.value) {
@@ -789,6 +803,7 @@ export const useProjectStore = defineStore('project', () => {
     clipboard,
     projectTree,
     pendingTreeEvents,
+    isWorkspaceScanning,
     OPEN_PROJECT,
     CREATE_BUFFERED_STATE,
     RESTORE_BUFFERED_STATE,

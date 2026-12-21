@@ -60,7 +60,7 @@ An overview centered on open-filesystem Markdown editing with built-in complemen
 
 **MarkTextPro Person** is a **local-first open-filesystem Markdown editor and workbench**: without imposing notebook hierarchies, the left sidebar maps real disk folder trees and opens standalone external files directly—ideal for repositories and project docs—while integrating complementary offline editors, KDBX/SSH tooling, LAN transfer, and Git synchronization.
 
-Its sibling **[MarkNotePro Person](https://github.com/scott20201225/marknote-pro-person)** is a **local-first Markdown note-taking app &amp; structured knowledge workbench** tailored for hierarchical workspaces and long-term notes. Visual comparison of the same directory opened in both products:
+Its former sibling **[MarkNotePro Person](https://github.com/scott20201225/marknote-pro-person)** concluded active development at **`v1.4.5` (Archived)** and has been consolidated into **MarkTextPro Person**. Existing MarkNotePro Person users can open their workspace folders directly in MarkTextPro Person with zero data conversion. Visual comparison of both workflows:
 
 <table>
   <tr>
@@ -77,13 +77,13 @@ Its sibling **[MarkNotePro Person](https://github.com/scott20201225/marknote-pro
   </tr>
 </table>
 
-| Dimension | MarkTextPro Person (This Repo) | [MarkNotePro Person](https://github.com/scott20201225/marknote-pro-person) (Sibling Project) |
+| Dimension | MarkTextPro Person (Active · Unified Successor) | [MarkNotePro Person](https://github.com/scott20201225/marknote-pro-person) (Archived at v1.4.5) |
 | --- | --- | --- |
 | **Core Positioning** | **Open-Filesystem Markdown Editor &amp; Workbench** (folders &amp; repos) | **Markdown Note-Taking &amp; Knowledge Workbench** (structured PKM) |
 | **Organization** | Real disk folder trees plus standalone external Markdown &amp; workbench files | Structured Workspace / Section Groups / Sections / Markdown Notes (Tree &amp; List views) |
 | **Best For** | Code repositories, project READMEs, free folders &amp; ad-hoc Markdown editing | Long-term Markdown knowledge bases, structured study/tech notes &amp; organized vaults |
 | **Complementary Workbench** | Shared offline engines (Draw.io, MindMap, PDF, KDBX/2FA/SSH, Git &amp; LAN transfer) | Same |
-| **Links** | [GitHub Releases](https://github.com/scott20201225/marktext-pro-person/releases/latest) | [GitHub Releases](https://github.com/scott20201225/marknote-pro-person/releases/latest) |
+| **Links** | [GitHub Releases](https://github.com/scott20201225/marktext-pro-person/releases/latest) | [Archived Final Release (v1.4.5)](https://github.com/scott20201225/marknote-pro-person/releases/tag/v1.4.5) |
 
 ## Core Capabilities
 
