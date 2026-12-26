@@ -715,6 +715,14 @@ onMounted(() => {
   window.electron.ipcRenderer.on('mt::mindmap::closed', closeMindMap)
   window.electron.ipcRenderer.on('mt::pdf::opened', openPdf)
   window.electron.ipcRenderer.on('mt::pdf::closed', closePdf)
+  window.electron.ipcRenderer.on('mt::fast-note-created', () => {
+    if (workbench.value !== 'editor') {
+      handleWorkbenchSwitch(new CustomEvent('marktextpro:switch-workbench', { detail: 'editor' }))
+    }
+    setTimeout(() => {
+      bus.emit('editor-focus')
+    }, 80)
+  })
   window.electron.ipcRenderer.on('mt::drawio::autosave-changed', (_event, enabled) => {
     window.electron.ipcRenderer.send('mt::drawio-autosave-changed', enabled)
   })
@@ -880,6 +888,7 @@ onBeforeUnmount(() => {
   window.electron.ipcRenderer.removeAllListeners('mt::mindmap::closed')
   window.electron.ipcRenderer.removeAllListeners('mt::pdf::opened')
   window.electron.ipcRenderer.removeAllListeners('mt::pdf::closed')
+  window.electron.ipcRenderer.removeAllListeners('mt::fast-note-created')
   window.electron.ipcRenderer.removeAllListeners('mt::drawio::autosave-changed')
   window.electron.ipcRenderer.removeAllListeners('mt::drawio::state')
   window.electron.ipcRenderer.removeAllListeners('mt::geogebra::state')
