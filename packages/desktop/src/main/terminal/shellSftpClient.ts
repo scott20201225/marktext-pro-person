@@ -54,14 +54,11 @@ export class ShellSftpClient {
   private queue: Promise<void> = Promise.resolve()
   private aborted = false
   private ddFullblockSupport: boolean | null = null
+
   constructor(
     private readonly runner: ShellFileCommandRunner,
     private readonly onTransferActivity?: (delta: 1 | -1) => void
   ) {}
-
-  public resetProbeCache(): void {
-    this.ddFullblockSupport = null
-  }
 
   public end(): void {
     this.aborted = true
@@ -372,40 +369,36 @@ export class ShellSftpClient {
     if (!stats.isFile()) throw new Error('Only regular files can be uploaded')
     const total = stats.size
     const tempPath = `${remotePath}.mt-upload-${randomBytes(4).toString('hex')}.tmp`
+    const fd = await fs.promises.open(localPath, 'r')
     this.onTransferActivity?.(1)
     try {
-      const fd = await fs.promises.open(localPath, 'r')
-      try {
-        await this.execOk(`: > ${this.quote(tempPath)}`, 15000)
-        if (total === 0) {
-          step?.(0, 0, 0)
-        } else {
-          const buffer = Buffer.allocUnsafe(WRITE_CHUNK_BYTES)
-          let offset = 0
-          while (offset < total) {
-            if (this.aborted || signal?.aborted) throw new Error(signal?.aborted ? 'Transfer cancelled' : 'SFTP session ended')
-            const { bytesRead } = await fd.read(buffer, 0, WRITE_CHUNK_BYTES, offset)
-            if (bytesRead <= 0) throw new Error('Local file read was incomplete')
-            const encoded = buffer.subarray(0, bytesRead).toString('base64')
-            await this.execOk(
-              `printf '%s' ${this.quote(encoded)} | base64 -d >> ${this.quote(tempPath)} 2>/dev/null`,
-              20000,
-              20000,
-              offset > 0
-            )
-            offset += bytesRead
-            step?.(offset, bytesRead, total)
-          }
+      await this.execOk(`: > ${this.quote(tempPath)}`, 15000)
+      if (total === 0) {
+        step?.(0, 0, 0)
+      } else {
+        const buffer = Buffer.allocUnsafe(WRITE_CHUNK_BYTES)
+        let offset = 0
+        while (offset < total) {
+          if (this.aborted || signal?.aborted) throw new Error(signal?.aborted ? 'Transfer cancelled' : 'SFTP session ended')
+          const { bytesRead } = await fd.read(buffer, 0, WRITE_CHUNK_BYTES, offset)
+          if (bytesRead <= 0) throw new Error('Local file read was incomplete')
+          const encoded = buffer.subarray(0, bytesRead).toString('base64')
+          await this.execOk(
+            `printf '%s' ${this.quote(encoded)} | base64 -d >> ${this.quote(tempPath)} 2>/dev/null`,
+            20000,
+            20000,
+            offset > 0
+          )
+          offset += bytesRead
+          step?.(offset, bytesRead, total)
         }
-        if (this.aborted || signal?.aborted) throw new Error(signal?.aborted ? 'Transfer cancelled' : 'SFTP session ended')
-        await this.execOk(this.atomicReplaceCommand(tempPath, remotePath), 30000)
-      } finally {
-        await fd.close().catch(() => {})
       }
+      if (this.aborted || signal?.aborted) throw new Error(signal?.aborted ? 'Transfer cancelled' : 'SFTP session ended')
+      await this.execOk(this.atomicReplaceCommand(tempPath, remotePath), 30000)
     } catch (err) {
       if (!this.aborted) {
         try {
-          await this.execOk(`rm -f -- ${this.quote(tempPath)}`, 5000, 5000, true)
+          await this.execOk(`rm -f -- ${this.quote(tempPath)}`, 5000, 2000)
         } catch {
           // ignore cleanup failure
         }
@@ -413,6 +406,7 @@ export class ShellSftpClient {
       throw err
     } finally {
       this.onTransferActivity?.(-1)
+      await fd.close().catch(() => {})
     }
   }
 
@@ -471,7 +465,6 @@ export class ShellSftpClient {
     try {
       const total = await this.fileSize(remotePath)
       if (this.aborted || signal?.aborted) throw new Error(signal?.aborted ? 'Transfer cancelled' : 'SFTP session ended')
-
       stream = fs.createWriteStream(localPath)
       const activeStream = stream
       let streamError: Error | null = null
@@ -528,7 +521,6 @@ type SftpCallback = (err: any, ...results: any[]) => void
  */
 export class BastionSftpClient {
   private readonly shell: ShellSftpClient
-  private lastUseNative: boolean | null = null
 
   constructor(
     runner: ShellFileCommandRunner,
@@ -552,10 +544,6 @@ export class BastionSftpClient {
    */
   public withPinnedRoute<T>(fn: (pinnedSftp: any) => Promise<T>): Promise<T> {
     const state = { useNative: this.shouldUseNative() }
-    if (this.lastUseNative !== null && this.lastUseNative !== state.useNative) {
-      this.shell.resetProbeCache()
-    }
-    this.lastUseNative = state.useNative
 
     const dispatchPinned = (method: string, args: any[], callback: SftpCallback): void => {
       const routeNative = state.useNative
@@ -617,12 +605,6 @@ export class BastionSftpClient {
 
   private dispatch(method: string, args: any[], callback: SftpCallback, forceNative = false): void {
     const useNative = forceNative || this.shouldUseNative()
-    if (!forceNative && this.lastUseNative !== null && this.lastUseNative !== useNative) {
-      this.shell.resetProbeCache()
-    }
-    if (!forceNative) {
-      this.lastUseNative = useNative
-    }
     const clientPromise: Promise<any> = useNative ? this.getNativeSftp() : Promise.resolve(this.shell)
     const readOnlyFallback = method === 'realpath' || method === 'readdir'
     clientPromise.then(
